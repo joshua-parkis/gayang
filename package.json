@@ -1,0 +1,1 @@
+{"name":"gayang","private":true,"version":"0.1.0","scripts":{"dev":"node preview.cjs","test":"node --test tests/flow.cjs","build":"python3 build-standalone.py"}}

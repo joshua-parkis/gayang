@@ -38,7 +38,7 @@ async function addFiles(files){
   if(!file.size){fail('빈 파일은 추가할 수 없어요.');continue;}
   if(file.size>10*1024*1024){fail('10MB 이하 파일을 선택해 주세요.');continue;}
   if(sources.length>=20){fail('자료는 최대 20개까지 추가할 수 있어요.');continue;}
-  if(sources.some(s=>s.file&&s.file.name===file.name&&s.file.size===file.size&&s.file.lastModified===file.lastModified)){fail('이미 등록한 파일이에요.');continue;}
+  if(sources.some(s=>s.file instanceof File&&s.file.name===file.name&&s.file.size===file.size&&s.file.lastModified===file.lastModified)){fail('이미 등록한 파일이에요.');continue;}
   try{
    if(!await validFile(file,ext)){fail('확장자와 실제 파일 형식이 맞지 않거나 텍스트 파일이 아니에요.');continue;}
    let preview;
@@ -46,7 +46,8 @@ async function addFiles(files){
     preview=URL.createObjectURL(file);
     try{const image=new Image();image.src=preview;await image.decode();}catch(e){URL.revokeObjectURL(preview);fail('이미지를 읽을 수 없어요. 다른 파일을 선택해 주세요.');continue;}
    }
-   sources.push({kind:'file',file,ext,name:file.name,preview});
+   const restored=sources.find(s=>s.kind==='file'&&!(s.file instanceof File)&&s.name===file.name&&s.file.size===file.size);
+   if(restored){restored.file=file;restored.ext=ext;restored.preview=preview;}else sources.push({kind:'file',file,ext,name:file.name,preview});
   }catch(e){fail('파일을 읽지 못했어요. 파일을 다시 선택해 주세요.');}
  }
  busy=false;render();error(errors.join('\n'));$('status').textContent=errors.length?'추가하지 못한 자료는 안내를 확인한 뒤 다시 선택해 주세요.':'자료를 추가했어요. 내용 분석은 아직 진행하지 않아요.';
@@ -77,3 +78,4 @@ window.addEventListener('pointermove',e=>{
  const z=zone.getBoundingClientRect();zone.style.setProperty('--x',`${e.clientX-z.left}px`);zone.style.setProperty('--y',`${e.clientY-z.top}px`);
 },{passive:true});
 render();
+
