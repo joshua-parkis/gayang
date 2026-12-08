@@ -34,3 +34,8 @@ NOT TESTED: 데스크톱/모바일 렌더링, 네이티브 파일 선택, 실제
 ## 로컬 확인
 index.html을 브라우저에서 직접 열 수 있음. 서버 및 패키지 설치 불필요.
 원본 디자인 소스: https://github.com/joshua-parkis/ux-insight/blob/main/index.html (67b0fa267f018c0806f50ca1c0b479948f567305).
+
+## 수정 — 단일 HTML 전달
+사용자가 디자인이 표시되지 않는다고 보고함. 상대경로 CSS/JS/PNG 의존성을 제거해 index.html 하나에 모두 포함. screen.html은 편집용 원본이며 build-standalone.py로 재생성.
+1차 정적 검수: 외부 CSS/JS/PNG 상대경로 없음, 스타일 토큰/원본 고양이 2개 base64 PNG 포함, HTML 파싱과 포함 스크립트 구문 검사 통과.
+2차 기능 로직 회귀: Node 테스트 4/4 통과. 실제 브라우저 렌더링 검수는 여전히 미완료. Chrome 실행 EPERM/SIGABRT 및 인앱 브라우저 file URL 정책 차단으로 화면 검증 불가. 브라우저 정책을 우회하지 않음.
