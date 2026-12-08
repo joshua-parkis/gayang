@@ -1,5 +1,10 @@
 'use strict';
 const $=id=>document.getElementById(id), sources=[];
+// Keep the upload surface concise: one action, one supporting line, one format hint.
+document.querySelector('#dropzone h3').textContent='여행 자료를 추가해 주세요';
+document.querySelector('#dropzone p').textContent='파일을 끌어놓거나';
+document.querySelector('#dropzone small').textContent='PNG · JPG · WEBP · PDF · Excel · CSV · TXT · 최대 10MB';
+document.querySelector('#choose span')?.remove();
 const extensions=new Set(['png','jpg','jpeg','webp','pdf','xlsx','xls','csv','txt']);
 let busy=false,finished=false;
 const error=t=>{$('errors').textContent=t;};
@@ -10,7 +15,7 @@ function render(){
   if(item.preview){icon.src=item.preview;icon.alt='';}else{icon.className='file-icon';icon.textContent=item.ext?.toUpperCase()||(item.kind==='url'?'LINK':'MEMO');}
   const info=document.createElement('div');info.className='file-info';
   const name=document.createElement('span');name.className='file-name';name.textContent=item.name;name.title=item.name;
-  const meta=document.createElement('span');meta.className='file-meta';meta.textContent=item.file?`${(item.file.size/1024).toFixed(1)} KB · 등록됨 · 분석 전`:'등록됨 · 분석 전';
+  const meta=document.createElement('span');meta.className='file-meta';meta.textContent=item.file?`${(item.file.size/1024).toFixed(1)} KB`:(item.kind==='url'?'웹 링크':'직접 메모');
   const remove=document.createElement('button');remove.type='button';remove.className='remove';remove.textContent='×';remove.setAttribute('aria-label',`${item.name} 삭제`);
   remove.onclick=()=>{if(item.preview)URL.revokeObjectURL(item.preview);sources.splice(sources.indexOf(item),1);finished=false;error('');render();$('status').textContent='자료를 삭제했어요.';($('sources').querySelector('button')||$('choose')).focus();};
   info.append(name,meta);li.append(icon,info,remove);$('sources').append(li);
