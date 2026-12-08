@@ -5,3 +5,13 @@
 @media(max-width:900px){.steps{margin:0 0 12px}.savebar{margin-bottom:28px}.layout{gap:100px}}
 @media(max-width:480px){.steps{display:grid;grid-template-columns:1fr 1fr}.steps button{font-size:11px;padding:9px}.form-pair{gap:12px}.panel-actions .primary{flex-grow:1}.card>h2{font-size:23px}.savebar{font-size:10px}.assignment{grid-template-columns:1fr 1fr}}
 @media print{body{background:white}.wrap{padding:0}.wrap>header,.steps,.savebar,.intro,.mcat,.page-footer,.panel-actions,.utility-row,#reset-confirm,#unassigned,.small-heading,.place-controls,.assignment,#timeline,#day-tabs,#day-info,.import-confirm{display:none!important}.layout{display:block}.workspace{padding:0}.card{box-shadow:none;animation:none;padding:12px}.notice{font-size:10px}#print-view{display:block}#print-view p{break-inside:avoid;font-size:13px}}
+
+/* Visual QA revision: separate the cat from the card and tighten the upload hierarchy. */
+.workspace{padding-top:28px}
+.mcat{top:-95px}
+.dropzone{padding:24px 16px}
+.upload-icon{margin-bottom:12px}
+.dropzone p{margin-bottom:14px}
+.dropzone small{margin-top:12px}
+@media(max-width:900px){.layout{gap:64px}.workspace{padding-top:72px}.mcat{top:-86px}}
+@media(max-width:480px){.workspace{padding-top:64px}.mcat{top:-78px}}
