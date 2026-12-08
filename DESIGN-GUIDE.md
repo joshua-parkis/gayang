@@ -77,3 +77,13 @@ Apple Human Interface Guidelines(HIG)는 구현 스타일을 Apple처럼 바꾸�
 
 검수 결과는 `PASS / REVISE / NOT TESTED`로 기록하고, 단순 작동 여부와 별도로 시각적 결함(중복, 불균형, 과밀, 모호한 위계)을 최소 1회 독립 검토한다.
 
+## 9. Grid system 기반 레이아웃 원칙
+Apple HIG는 고정된 8px 그리드를 강제하지 않으므로, 가냥은 **soft 8pt grid**를 별도 레이아웃 시스템으로 사용한다. 8pt를 기본 단위로 삼고 아이콘·텍스트 내부의 미세 조정에만 4pt half-step을 허용한다.
+
+- **Spacing tokens**: 4, 8, 12, 16, 24, 32, 40, 48px. 임의의 5·7·13·19px 간격은 특별한 시각적 이유와 기록이 없으면 사용하지 않는다.
+- **Layout grid**: 화면 폭에 따라 콘텐츠 최대 폭, 좌우 margin, column 수, gutter를 명시한다. 데스크톱·좁은 화면에서 같은 기준선으로 제목·카드·버튼을 정렬한다.
+- **Vertical rhythm**: 섹션 간격, 카드 내부 padding, 필드 간격, line-height가 같은 간격 체계 안에서 반복되도록 한다.
+- **Responsive behavior**: 열을 억지로 축소하지 않고 breakpoint에서 2열→1열처럼 구조적으로 전환한다. 가로 스크롤과 콘텐츠 잘림은 결함으로 본다.
+- **Optical correction**: 캐릭터, 그림자, 아이콘처럼 시각적 무게가 다른 요소는 수학적 정렬에서 1~4px 보정할 수 있지만, 보정 이유를 설명할 수 있어야 한다.
+- **Review output**: 각 화면 검수 시 container width, column count, margin, gutter, 주요 spacing token을 함께 확인하고 `PASS / REVISE / NOT TESTED`로 기록한다.
+
