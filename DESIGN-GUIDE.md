@@ -1,0 +1,64 @@
+# 가냥 — Design Guide v0.1
+
+기준 소스: https://github.com/joshua-parkis/ux-insight/blob/main/index.html
+참조 서비스: https://joshua-parkis.github.io/ux-insight/
+2026-12-08 원본 소스 확인. 기존 룩앤필 계승을 위한 명세이며 실제 구현은 아직 하지 않았다.
+
+## 1. Color tokens (원본)
+| Token | Value |
+|---|---|
+| app | #EFF1F5 |
+| surface | #FFFFFF |
+| subtle | #F4F6F9 |
+| muted | #E6E9EF |
+| ink / dark | #1A1D27 |
+| text | #2B2F3C |
+| alt | #6B7080 |
+| assist | #9499A6 |
+| line | #E3E5EA |
+| accent | #2E70EA |
+| accent-soft | #E8F0FE |
+
+원본의 24px 간격 도트 및 그리드 배경을 계승한다. 경고·오류 등 신규 상태 색상은 접근성 검증 후 정의한다.
+
+## 2. Typography
+Inter, Noto Sans KR, system-ui, sans-serif. 원본 웹폰트 굵기 400/500/600/700.
+본문 기본 15px / 1.5. 주요 제목 clamp(34px, 3.6vw, 48px), 700, line-height 1.08, letter-spacing -0.025em.
+카드 제목 20px/700/1.3, 본문 14.5px/1.6.
+캐릭터 손글씨는 Nanum Pen Script. 필수 안내는 일반 UI 텍스트로도 제공한다.
+
+## 3. Shape & elevation
+- Radius: 32px, 24px, 16px. 버튼·칩은 pill 형태.
+- Card: 흰색, padding 24px, gap 14px, radius 32px.
+- Card shadow: 0 1px 2px rgba(22,24,31,.04), 0 12px 32px rgba(22,24,31,.06).
+- Lift: 0 2px 4px rgba(22,24,31,.04), 0 20px 48px rgba(22,24,31,.12).
+- Ring: 0 0 0 2px #2E70EA, 0 10px 28px rgba(20,22,30,.14).
+- Dark card: #1A1D27. 선택 상태: accent-soft 및 accent.
+- 포인터 위치에 반응하는 카드 테두리 및 은은한 radial glow를 원본 기준으로 재사용한다.
+
+## 4. Motion & interaction (원본 기준)
+- 기본 easing: cubic-bezier(.2,0,0,1).
+- 카드 등장: 728ms, cubic-bezier(0,0,0,1), opacity 0→1, translateY 24px→0, scale .96→1, blur 8px→0. 순차 등장.
+- 카드 hover shadow: 250ms.
+- Sheet 등장: 원본 rise 400ms, translateY 24px 및 opacity 전환. 배경 wrap scale .7, blur 8px. 드래그 닫기 및 전체 화면 전환은 원본 동작을 참조한다.
+- 가냥의 단계 전환은 위 모션 언어를 사용하되 세부 시간 및 레이아웃은 프로토타입에서 검증한다.
+- prefers-reduced-motion 지원. 터치 환경에서 hover에만 의존하지 않는다.
+
+## 5. Character
+기존 고양이를 임시 사용하고 추후 수정한다. 새 캐릭터를 임의 제작하지 않는다.
+- 원본 자산: images/mcat-body.png, images/mcat-tail.png.
+- 몸체·꼬리·SVG 눈 레이어 구조 유지. SVG viewBox: 0 0 794 628.
+- 꼬리: transform-origin 90.3% 64%; 3.6s ease-in-out infinite; 원본 회전 키프레임 -3°, 5°, 1°, 6°, -3°.
+- 눈: 원본 SVG 클리핑과 동공 위치 유지. 포인터 방향에 따라 k=min(1,d/65), x=dx/d*13*k, y=dy/d*4*k. 동공 transition 50ms linear.
+- 손글씨 및 화살표, 카드 주변에서 등장하는 연출을 계승한다.
+- 가냥의 안내 문구와 등장 위치는 신규 UX에 맞춰 제안 후 확정한다. 주요 조작을 가리거나 진행을 지연시키지 않는다.
+- 장식 요소는 보조 기술에서 제외하고 모션 감소 설정에서 지속 애니메이션과 시선 추적을 중지하도록 구현한다.
+
+## 6. 가냥 신규 컴포넌트 (제안)
+업로드 드롭존, 파일 목록, 장소 확인 카드, 조건 입력, 단계 표시, 날짜 탭, 지도 및 타임라인, 저장·공유 버튼.
+기존 토큰과 카드·버튼·칩 스타일을 재사용한다. 한 화면 한 목적, 직접 입력은 보조, 이전 단계 데이터 유지. Loading/Empty/Error/Disabled/Focus 상태를 정의한다.
+구체적인 크기와 화면별 배치는 후속 화면 설계에서 결정한다.
+
+## 7. 검증
+원본과 나란히 비교하여 컬러·폰트·형태·모션·고양이 외형을 확인한다. 모바일 및 데스크톱 실제 브라우저에서 버튼, 키보드, 터치, 화면 전환, 모션 감소, 대비와 가독성을 검증한다. 원본 자산 재사용 권한 및 배포 경로를 확인한다.
+현재 문서는 디자인 명세만 등록하며 자산 복사, 화면 구현, 시각 비교 및 실행 테스트는 아직 수행하지 않았다.
