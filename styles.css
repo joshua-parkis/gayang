@@ -15,3 +15,9 @@
 .dropzone small{margin-top:12px}
 @media(max-width:900px){.layout{gap:64px}.workspace{padding-top:72px}.mcat{top:-86px}}
 @media(max-width:480px){.workspace{padding-top:64px}.mcat{top:-78px}}
+
+/* Restore the original UX Insight composition: the character belongs to the card edge. */
+.workspace{padding-top:22px}
+.mcat{top:-83px}
+@media(max-width:900px){.layout{gap:100px}.workspace{padding-top:0}.mcat{top:-105px}}
+@media(max-width:480px){.workspace{padding-top:0}.mcat{top:-87px}}
